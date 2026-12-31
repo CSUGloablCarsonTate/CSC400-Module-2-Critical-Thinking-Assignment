@@ -1,0 +1,213 @@
+------------------------------
+Bag.java Pseudocode
+------------------------------
+
+START
+
+BEGIN CLASS Bag
+
+    DECLARE a private dynamic collection called items
+    ALLOW the collection to store generic data types
+    ALLOW duplicate elements within the collection
+
+    BEGIN Constructor
+        INITIALIZE items as an empty collection
+    END Constructor
+
+    BEGIN Method add(item)
+        ADD item to the collection
+    END Method
+
+    BEGIN Method remove(item)
+        IF item exists in the collection THEN
+            REMOVE the first matching occurrence of item
+        END IF
+    END Method
+
+    BEGIN Method contains(item)
+        IF item exists in the collection THEN
+            RETURN true
+        ELSE
+            RETURN false
+        END IF
+    END Method
+
+    BEGIN Method count(item)
+        SET total to 0
+
+        FOR EACH element in the collection
+            IF element equals item THEN
+                INCREMENT total by 1
+            END IF
+        END FOR
+
+        RETURN total
+    END Method
+
+    BEGIN Method size()
+        RETURN the total number of elements in the collection
+        INCLUDING duplicate elements
+    END Method
+
+    BEGIN Method merge(otherBag)
+        ADD all elements from otherBag to the current collection
+        PRESERVE duplicate elements
+    END Method
+
+    BEGIN Method distinct()
+        CREATE a new empty Bag object called distinctBag
+
+        FOR EACH element in the current collection
+            IF distinctBag does not contain element THEN
+                ADD element to distinctBag
+            END IF
+        END FOR
+
+        RETURN distinctBag
+    END Method
+
+    BEGIN Method printBag()
+        DISPLAY all elements in the collection
+    END Method
+
+END CLASS
+
+END
+
+
+
+------------------------------
+BagTest.java Pseudocode
+------------------------------
+
+START
+
+    CREATE a Bag object called fruitBag1 that stores strings
+    CREATE a Bag object called fruitBag2 that stores strings
+
+    ADD Apple to fruitBag1
+    ADD Banana to fruitBag1
+    ADD Apple to fruitBag1
+    ADD Orange to fruitBag1
+    ADD Banana to fruitBag1
+    ADD Grape to fruitBag1
+
+    ADD Mango to fruitBag2
+    ADD Apple to fruitBag2
+    ADD Banana to fruitBag2
+    ADD Mango to fruitBag2
+    ADD Orange to fruitBag2
+
+    DISPLAY "Original Bag 1 Contents"
+    CALL fruitBag1.printBag()
+
+    DISPLAY "Original Bag 2 Contents"
+    CALL fruitBag2.printBag()
+
+    DISPLAY "Testing the Size Method"
+    DISPLAY result of fruitBag1.size()
+    DISPLAY result of fruitBag2.size()
+
+    DISPLAY merging message
+    CALL fruitBag1.merge(fruitBag2)
+
+    DISPLAY "Merged Bag Contents"
+    CALL fruitBag1.printBag()
+    DISPLAY result of fruitBag1.size()
+
+    DISPLAY distinct bag creation message
+    CREATE a Bag object called distinctBag
+    SET distinctBag to result of fruitBag1.distinct()
+
+    DISPLAY "Distinct Bag Contents"
+    CALL distinctBag.printBag()
+    DISPLAY result of distinctBag.size()
+
+    DISPLAY "Merged Bag Contents After Distinct Method"
+    CALL fruitBag1.printBag()
+    DISPLAY result of fruitBag1.size()
+
+    DISPLAY "Bag 2 Contents After Merge"
+    CALL fruitBag2.printBag()
+    DISPLAY result of fruitBag2.size()
+
+END
+
+
+
+------------------------------
+BagTest2.java Pseudocode
+------------------------------
+
+START
+
+    CREATE a Bag object called fruitBag1 that stores strings
+    CREATE a Bag object called fruitBag2 that stores strings
+
+    ADD Apple to fruitBag1
+    ADD Banana to fruitBag1
+    ADD Orange to fruitBag1
+    ADD Grape to fruitBag1
+    ADD Apple to fruitBag1
+    ADD Banana to fruitBag1
+    ADD Orange to fruitBag1
+    ADD Banana to fruitBag1
+    ADD Apple to fruitBag1
+    ADD Grape to fruitBag1
+    ADD Banana to fruitBag1
+    ADD Orange to fruitBag1
+    ADD Apple to fruitBag1
+    ADD Banana to fruitBag1
+
+    ADD Mango to fruitBag2
+    ADD Banana to fruitBag2
+    ADD Apple to fruitBag2
+    ADD Mango to fruitBag2
+    ADD Orange to fruitBag2
+    ADD Banana to fruitBag2
+    ADD Mango to fruitBag2
+    ADD Apple to fruitBag2
+    ADD Banana to fruitBag2
+    ADD Mango to fruitBag2
+
+    DISPLAY "Original Bag 1 Contents"
+    CALL fruitBag1.printBag()
+
+    DISPLAY "Original Bag 2 Contents"
+    CALL fruitBag2.printBag()
+
+    DISPLAY "Testing the Size Method"
+    DISPLAY result of fruitBag1.size()
+    DISPLAY result of fruitBag2.size()
+
+    DISPLAY merging message
+    CALL fruitBag1.merge(fruitBag2)
+
+    DISPLAY "Merged Bag Contents"
+    CALL fruitBag1.printBag()
+    DISPLAY result of fruitBag1.size()
+
+    DISPLAY "Testing the Count Method After Merging"
+    DISPLAY result of fruitBag1.count(Apple)
+    DISPLAY result of fruitBag1.count(Banana)
+    DISPLAY result of fruitBag1.count(Orange)
+    DISPLAY result of fruitBag1.count(Grape)
+    DISPLAY result of fruitBag1.count(Mango)
+
+    DISPLAY distinct bag creation message
+    CREATE a Bag object called distinctBag
+    SET distinctBag to result of fruitBag1.distinct()
+
+    DISPLAY "Distinct Bag Contents"
+    CALL distinctBag.printBag()
+    DISPLAY result of distinctBag.size()
+
+    DISPLAY "Merged Bag Contents After Distinct Method"
+    CALL fruitBag1.printBag()
+    DISPLAY result of fruitBag1.size()
+
+    DISPLAY "Bag 2 Contents After Merge"
+    CALL fruitBag2.printBag()
+    DISPLAY result of fruitBag2.size()
+
+END
